@@ -1,4 +1,14 @@
-import { QrCode, Heart, Music, Users, TreePine, Cross, Moon, Camera, BookOpen } from "lucide-react";
+import {
+  QrCode,
+  Heart,
+  Music,
+  Users,
+  TreePine,
+  Cross,
+  Moon,
+  Camera,
+  BookOpen,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +28,7 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
     description,
     qr_code,
     religion_icon,
-    religion_color_class
+    religion_color_class,
   } = memorial;
 
   const getCategoryIcon = (category: string) => {
@@ -40,7 +50,7 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
     if (religion_color_class) {
       return religion_color_class;
     }
-    return religion === "Christian" 
+    return religion === "Christian"
       ? "bg-divine-gold/20 text-eternal-bronze border-divine-gold/30"
       : "bg-heavenly-blue/20 text-primary border-heavenly-blue/30";
   };
@@ -52,22 +62,22 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
     return religion === "Christian" ? Cross : Moon;
   };
 
-  const displayImage = image_url || '/placeholder-memorial.jpg';
+  const displayImage = image_url || "/placeholder-memorial.jpg";
 
   return (
     <Card className="group overflow-hidden bg-peaceful-white/90 backdrop-blur-sm border-2 border-blessed-beige/40 hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 rounded-2xl">
       {/* Image Header - Enhanced to match mockup style */}
       <div className="relative h-56 bg-gradient-to-br from-blessed-beige/30 to-divine-gold/10">
-        <img 
-          src={displayImage} 
+        <img
+          src={displayImage}
           alt={name}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
-            target.src = '/placeholder-memorial.jpg';
+            target.src = "./memory-angel-wings.jpg";
           }}
         />
-        
+
         {/* Enhanced QR Code Badge - Positioned like in mockups */}
         {qr_code && (
           <div className="absolute top-4 right-4">
@@ -76,10 +86,14 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
             </div>
           </div>
         )}
-        
+
         {/* Religion Badge - Enhanced styling */}
         <div className="absolute top-4 left-4">
-          <Badge className={`${getReligionColor(religion)} px-3 py-1.5 text-sm font-medium shadow-lg`}>
+          <Badge
+            className={`${getReligionColor(
+              religion
+            )} px-3 py-1.5 text-sm font-medium shadow-lg`}
+          >
             {getReligionIcon(religion) === Cross ? (
               <Cross className="w-4 h-4 mr-2" />
             ) : (
@@ -96,7 +110,9 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
       {/* Content - Enhanced layout matching mockups */}
       <div className="p-6">
         <div className="mb-4">
-          <h3 className="text-xl font-serif text-primary mb-2 leading-tight">{name}</h3>
+          <h3 className="text-xl font-serif text-primary mb-2 leading-tight">
+            {name}
+          </h3>
           <p className="text-sm text-eternal-bronze font-medium bg-divine-gold/10 px-3 py-1 rounded-full inline-block">
             {dates}
           </p>
@@ -111,16 +127,21 @@ const MemoryCard = ({ memorial }: MemoryCardProps) => {
           {categories.slice(0, 4).map((category, index) => {
             const IconComponent = getCategoryIcon(category);
             return (
-              <div key={index} className="flex items-center gap-2 p-2 bg-blessed-beige/30 rounded-lg border border-blessed-beige/50">
+              <div
+                key={index}
+                className="flex items-center gap-2 p-2 bg-blessed-beige/30 rounded-lg border border-blessed-beige/50"
+              >
                 <IconComponent className="w-4 h-4 text-divine-gold flex-shrink-0" />
-                <span className="text-xs font-medium text-primary truncate">{category}</span>
+                <span className="text-xs font-medium text-primary truncate">
+                  {category}
+                </span>
               </div>
             );
           })}
         </div>
 
         {/* Enhanced Action Button - Matching mockup style */}
-        <Button 
+        <Button
           className="w-full bg-gradient-to-r from-divine-gold to-eternal-bronze hover:from-eternal-bronze hover:to-divine-gold text-primary border-0 py-3 rounded-xl font-medium transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
           variant="default"
         >
